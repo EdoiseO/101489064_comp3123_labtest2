@@ -6,7 +6,7 @@ Weather Atlas opens with the weather in Toronto. Search for another city to see 
 
 ![Toronto dashboard with current conditions, weather details and a five-day outlook](screenshots/toronto.png)
 
-The top card shows the temperature, condition, feels-like temperature, daily high and low, update time and coordinates. Below it, the forecast includes wind, humidity, pressure, visibility, cloud cover, precipitation, daily rain chances and sunrise and sunset.
+The top card shows the temperature, condition, feels-like temperature, today's high and low and the city's local date and time. Its colour follows the temperature, from blue when cold to red when hot, and turns dark at night. Below it are the next six hours, a five-day outlook with each day's temperature range and chance of precipitation, and the current wind, humidity, pressure, visibility, cloud cover, precipitation, sunrise and sunset.
 
 ## Run locally
 
@@ -37,7 +37,7 @@ Use **°C** or **°F** to change the current, hourly and daily temperatures toge
 
 ![Tokyo weather in Fahrenheit after choosing the Japanese city](screenshots/tokyo-fahrenheit.png)
 
-On a phone the sections stack vertically and the search and unit controls stay near the top.
+On a phone the page keeps the same single column, with the search box and unit switch at the top.
 
 <img src="screenshots/mobile.png" width="260" alt="Tokyo forecast on a narrow phone screen" />
 
@@ -47,7 +47,7 @@ This project uses **Open-Meteo**, the alternative weather API chosen for the lab
 
 - React function components use `useState` for the city, units and request state. A `useEffect` in `App` loads the forecast with Fetch and aborts obsolete requests. `Forecast` receives the city, response and unit as props.
 - The search box sends text into an RxJS `Subject`. A 300 ms delay avoids a request on every keystroke. `switchMap` cancels an older lookup as soon as the query changes.
-- Weather codes select condition labels and [OpenWeatherMap icons](https://openweathermap.org/weather-conditions). An original SVG landscape changes with daylight and weather. Place names come from [GeoNames](https://www.geonames.org/) through Open-Meteo.
+- Weather codes select condition labels and [OpenWeatherMap icons](https://openweathermap.org/weather-conditions). The page uses the Bricolage Grotesque typeface, bundled with the app through Fontsource. Place names come from [GeoNames](https://www.geonames.org/) through Open-Meteo.
 
 ## Check the API in Postman
 
