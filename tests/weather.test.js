@@ -10,6 +10,7 @@ import {
   compass,
   hourIndex,
   measure,
+  tempColor,
 } from '../src/weather.js'
 
 test('URLs encode non-English city names and request all three weather sections', () => {
@@ -73,4 +74,9 @@ test('search failure is rendered as state', async () => {
     )
   )
   assert.equal(events.at(-1).status, 'error')
+})
+test('temperature colours run from cold blue to hot red and clamp at the ends', () => {
+  assert.equal(tempColor(-40), 'rgb(44, 79, 158)')
+  assert.equal(tempColor(10), 'rgb(193, 212, 189)')
+  assert.equal(tempColor(50), 'rgb(200, 68, 58)')
 })

@@ -58,6 +58,26 @@ export function region(city) {
     ),
   ].join(', ')
 }
+// Cold-to-hot colour scale in °C, used to tint the current card and the daily ranges.
+const ramp = [
+  [-20, [44, 79, 158]],
+  [-5, [79, 143, 208]],
+  [5, [156, 201, 222]],
+  [15, [230, 223, 156]],
+  [25, [239, 162, 90]],
+  [35, [200, 68, 58]],
+]
+export function tempColor(celsius) {
+  const t = Number.isFinite(celsius) ? Math.min(35, Math.max(-20, celsius)) : 5
+  let i = 0
+  while (i < ramp.length - 2 && t > ramp[i + 1][0]) i++
+  const [low, from] = ramp[i]
+  const [high, to] = ramp[i + 1]
+  const f = (t - low) / (high - low)
+  return (
+    'rgb(' + from.map((v, j) => Math.round(v + (to[j] - v) * f)).join(', ') + ')'
+  )
+}
 export function coords(city) {
   const coordinate = (n, positive, negative) =>
     Math.abs(n).toFixed(2) + '°' + (n < 0 ? negative : positive)

@@ -11,12 +11,6 @@ const paths = {
       <circle cx="12" cy="10" r="2.5" />
     </>
   ),
-  arrow: (
-    <>
-      <path d="M5 12h14m-5-5 5 5-5 5" />
-    </>
-  ),
-  chevron: <path d="m9 5 7 7-7 7" />,
   x: <path d="m6 6 12 12M18 6 6 18" />,
   wind: (
     <>
@@ -67,12 +61,6 @@ const paths = {
     <>
       <circle cx="12" cy="12" r="9" />
       <path d="M12 6v6l4 2" />
-    </>
-  ),
-  compass: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="m16.5 7.5-3 6-6 3 3-6Z" />
     </>
   ),
   retry: (

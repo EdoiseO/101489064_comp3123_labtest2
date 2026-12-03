@@ -91,8 +91,7 @@ export default function CitySearch({ onSelect }) {
           )}
           {results.cities.length > 0 && (
             <>
-              <p className="eyebrow">Choose a city</p>
-              <ul>
+              <ul aria-label="Matching cities">
                 {results.cities.map((c) => (
                   <li key={c.id}>
                     <button type="button" onClick={() => select(c)}>
@@ -101,7 +100,6 @@ export default function CitySearch({ onSelect }) {
                         <strong>{c.name}</strong>
                         <small>{region(c)}</small>
                       </span>
-                      <Icon name="arrow" size={16} />
                     </button>
                   </li>
                 ))}
