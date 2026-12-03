@@ -48,9 +48,9 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))",
-              "const data = pm.response.json()",
-              "pm.test(\"Toronto, Canada appears in results\", () => pm.expect(data.results.some(x => x.name === \"Toronto\" && x.country_code === \"CA\")).to.be.true)",
-              "pm.test(\"Matches include coordinates\", () => pm.expect(data.results[0].latitude).to.be.a(\"number\"))"
+              "const payload = pm.response.json()",
+              "pm.test(\"Toronto, Canada appears in results\", () => pm.expect(payload.results.some(x => x.name === \"Toronto\" && x.country_code === \"CA\")).to.be.true)",
+              "pm.test(\"Matches include coordinates\", () => pm.expect(payload.results[0].latitude).to.be.a(\"number\"))"
             ]
           }
         }
@@ -112,11 +112,11 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200))",
-              "const data = pm.response.json()",
-              "pm.test(\"Current temperature and weather code are numeric\", () => { pm.expect(data.current.temperature_2m).to.be.a(\"number\"); pm.expect(data.current.weather_code).to.be.a(\"number\") })",
-              "pm.test(\"Five local forecast dates\", () => pm.expect(data.daily.time).to.have.length(5))",
-              "pm.test(\"Hourly temperatures match their timestamps\", () => pm.expect(data.hourly.temperature_2m.length).to.equal(data.hourly.time.length))",
-              "pm.test(\"City timezone and Celsius units\", () => {pm.expect(data.timezone).to.equal(\"America/Toronto\"); pm.expect(data.current_units.temperature_2m).to.equal(\"°C\")})"
+              "const payload = pm.response.json()",
+              "pm.test(\"Current temperature and weather code are numeric\", () => { pm.expect(payload.current.temperature_2m).to.be.a(\"number\"); pm.expect(payload.current.weather_code).to.be.a(\"number\") })",
+              "pm.test(\"Five local forecast dates\", () => pm.expect(payload.daily.time).to.have.length(5))",
+              "pm.test(\"Hourly temperatures match their timestamps\", () => pm.expect(payload.hourly.temperature_2m.length).to.equal(payload.hourly.time.length))",
+              "pm.test(\"City timezone and Celsius units\", () => {pm.expect(payload.timezone).to.equal(\"America/Toronto\"); pm.expect(payload.current_units.temperature_2m).to.equal(\"°C\")})"
             ]
           }
         }
